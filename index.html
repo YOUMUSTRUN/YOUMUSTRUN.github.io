@@ -22,7 +22,7 @@ body{font-family:var(--font-mono)}
 #app{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg);touch-action:none;user-select:none;-webkit-user-select:none}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .layer{position:absolute;inset:0;pointer-events:none}
-#vig{background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 38%,rgba(10,0,2,.92) 100%)}
+#vig{background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 38%,rgba(6,0,1,.97) 100%)}
 #pulse{background:radial-gradient(ellipse at 50% 50%,rgba(255,20,10,0) 45%,rgba(255,20,10,.75) 100%);opacity:0}
 #flash{background:#ff1a10;opacity:0;mix-blend-mode:screen}
 #gore{opacity:0;transition:opacity .08s;background:
@@ -183,6 +183,10 @@ code{font-family:var(--font-mono);background:rgba(255,255,255,.07);padding:1px 5
 #intro.out{opacity:0}
 #introText p{animation:fadein .7s both}
 /* v6 */
+#sealpop{left:50%;top:36%;inset:auto;position:absolute;width:min(46vw,260px);height:min(46vw,260px);margin:0;transform:translate(-50%,-50%);opacity:0;filter:drop-shadow(0 0 30px #ff2a1f)}
+#sealpop svg{width:100%;height:100%}
+#sealpop.go{animation:sealpop 3.8s ease both}
+@keyframes sealpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}8%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}16%{transform:translate(-50%,-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.08)}}
 .modebox{display:flex;flex-direction:column;gap:8px;margin-top:4px}
 #seal{position:fixed;top:14px;right:max(16px,env(safe-area-inset-right,0px));width:84px;height:84px;z-index:2;pointer-events:none;filter:drop-shadow(0 0 12px rgba(255,30,20,.6));animation:sealp 3s ease-in-out infinite}
 @keyframes sealp{50%{filter:drop-shadow(0 0 22px rgba(255,30,20,.95))}}
@@ -219,6 +223,7 @@ code{font-family:var(--font-mono);background:rgba(255,255,255,.07);padding:1px 5
   <div class="layer" id="whisper"></div>
   <div class="layer" id="taunts"></div>
   <div class="layer" id="scarefx"></div>
+  <div id="sealpop" class="layer"></div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="figSym" viewBox="0 0 60 160"><ellipse cx="30" cy="17" rx="12" ry="15" fill="#000"/><path fill="#000" d="M12 42 Q30 30 48 42 L54 108 L47 110 L43 66 L41 108 L45 158 L34 158 L30 112 L26 158 L15 158 L19 108 L17 66 L13 110 L6 108 Z"/><ellipse cx="25" cy="15" rx="2.8" ry="1.4" fill="#e8d8c4"/><ellipse cx="35" cy="15" rx="2.8" ry="1.4" fill="#e8d8c4"/></symbol></svg>
   <div id="cam"><div class="camtop"><span class="rec">● REC</span><span>CAM 02 · REAR</span></div><div class="camtime" id="camTime">00:00:00</div></div>
   <div id="skill" hidden>
@@ -316,7 +321,7 @@ code{font-family:var(--font-mono);background:rgba(255,255,255,.07);padding:1px 5
           <li>Hands sometimes drop monster flesh. Keep it. Eating it brings you back once.</li>
           <li>Pits drop you from above, at the cost of one injury.</li>
           <li>Q raises the shield for 8 seconds. It blocks one injury, once per run. It never recharges.</li>
-          <li>Bitch baby: you cannot die, the gun never cools, shields never run out, and no score is kept. Nightmare: one life, faster, slower gun, double score. Reach 3000 for the seal.</li>
+          <li>Bitch baby: you cannot die, the gun never cools, shields never run out, and no score is kept. Nightmare: one life, faster, slower gun, double score. Reach 3000 points for the seal.</li>
           <li>Hot strips on the floor mark a pit. Jump before the last one.</li>
           <li>Every injury brings it closer. The third one and it eats you.</li>
           <li>Land the needle in the red arc to push it back. Miss and it laughs.</li>
@@ -451,7 +456,7 @@ code{font-family:var(--font-mono);background:rgba(255,255,255,.07);padding:1px 5
       <aside class="dossier"><div class="dtag">Run in progress</div><dl><dt>Distance</dt><dd id="pDist">0 m</dd><dt>Injuries</dt><dd id="pInj">0 / 3</dd><dt>Shots</dt><dd id="pShots">0</dd></dl></aside>
     </section>
 
-    <div id="seal" hidden title="Nightmare seal: 3000 on Nightmare"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#140000" stroke="#ff2a1f" stroke-width="3"/><circle cx="50" cy="50" r="39" fill="none" stroke="#8d0b08" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M16 50 Q50 20 84 50 Q50 80 16 50Z" fill="none" stroke="#ff2a1f" stroke-width="3"/><circle cx="50" cy="50" r="11" fill="#ff2a1f"/><ellipse cx="50" cy="50" rx="3" ry="9" fill="#140000"/><text x="50" y="15" text-anchor="middle" font-size="8" fill="#ff2a1f" font-family="monospace" letter-spacing="1.5">NIGHTMARE</text><text x="50" y="92" text-anchor="middle" font-size="9" fill="#ff2a1f" font-family="monospace" letter-spacing="2">3000</text></svg></div>
+    <div id="seal" hidden title="Nightmare seal: 3000 points on Nightmare"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#140000" stroke="#ff2a1f" stroke-width="3"/><circle cx="50" cy="50" r="39" fill="none" stroke="#8d0b08" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M16 50 Q50 20 84 50 Q50 80 16 50Z" fill="none" stroke="#ff2a1f" stroke-width="3"/><circle cx="50" cy="50" r="11" fill="#ff2a1f"/><ellipse cx="50" cy="50" rx="3" ry="9" fill="#140000"/><text x="50" y="15" text-anchor="middle" font-size="8" fill="#ff2a1f" font-family="monospace" letter-spacing="1.5">NIGHTMARE</text><text x="50" y="92" text-anchor="middle" font-size="9" fill="#ff2a1f" font-family="monospace" letter-spacing="2">3000</text></svg></div>
     <div class="manic" id="manic" hidden><div class="manicbox"><span id="manicTxt"></span></div><svg class="fig" viewBox="0 0 60 160" aria-hidden="true"><use href="#figSym"/></svg></div>
 
     <!-- dead -->
@@ -580,7 +585,7 @@ var VERT_UV=WARP+
 'void main(){vUv=uv;gl_Position=projectionMatrix*warp(viewMatrix*modelMatrix*vec4(position,1.));}';
 
 var FRAG=
-'uniform float uMode,uTime,uBeat,uDread,uFogD,uFlick,uBone;\n'+
+'uniform float uMode,uTime,uBeat,uDread,uFogD,uFlick,uBone,uAlpha;\n'+
 'uniform vec3 uColA,uColB,uFogC;\n'+
 'varying vec3 vW;varying vec3 vN;varying float vD;\n'+
 'float h31(vec3 p){p=fract(p*0.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}\n'+
@@ -686,17 +691,20 @@ var FRAG=
 ' else if(m>9.5||(m>4.5&&m<8.5)||(m>2.5&&m<3.5))fogF*=.4;\n'+
 ' col=mix(col,uFogC,fogF);\n'+
 ' col*=1.-uFlick*.85;col*=1.-.25*uDread/3.;\n'+
-' gl_FragColor=vec4(col,1.);\n'+
+' gl_FragColor=vec4(col,uAlpha);\n'+
 '}';
 
 function surf(mode,vs,extra){
-  var o={uniforms:Object.assign({uMode:{value:mode}},U),vertexShader:vs||VERT,fragmentShader:FRAG};
+  var o={uniforms:Object.assign({uMode:{value:mode},uAlpha:{value:1}},U),vertexShader:vs||VERT,fragmentShader:FRAG};
   if(extra)for(var k in extra)o[k]=extra[k];
   return new THREE.ShaderMaterial(o);
 }
 var MAT={floor:surf(0),wall:surf(1),obs:surf(2),black:surf(3),abyss:surf(4),warn:surf(5),glow:surf(6),
   gun:surf(8),hand:surf(9),flesh:surf(10),eye:surf(11),maw:surf(12,VERT,{side:THREE.DoubleSide}),tooth:surf(13),slime:surf(14),
   mbody:surf(10,VERT_MASS),outl:surf(15,VERT,{side:THREE.BackSide}),spell:surf(16)};
+var GH={transparent:true,depthWrite:false};
+function ghostMat(mode,dbl){var o={transparent:true,depthWrite:false};if(dbl)o.side=THREE.DoubleSide;var m=surf(mode,VERT,o);m.uniforms.uAlpha.value=.3;return m;}
+var BM={flesh:ghostMat(10),maw:ghostMat(12,true),tooth:ghostMat(13),eye:ghostMat(11),hand:ghostMat(9)};
 
 /* glinting eyes in the walls and the monster's spores */
 var EYE_V=WARP+
@@ -870,7 +878,7 @@ function animMonster(T,open,ext,reach){
 }
 
 /* ---------------------------------------------------------------- palettes */
-function C(a){return new THREE.Color(a[0],a[1],a[2])}
+function C(a){return new THREE.Color(a[0]*.76,a[1]*.76,a[2]*.76)}
 var ZONES=[
   {a:C([.20,.015,.035]),b:C([1,.10,.08]),f:C([.11,0,.015])},
   {a:C([.07,.15,.03]),b:C([.72,1,.15]),f:C([.03,.07,.01])},
@@ -1655,21 +1663,21 @@ function toast(msg){
 /* ------------------------------------------------------------------- boss */
 function buildBoss(){
   var B=new THREE.Group(),i;
-  var torso=new THREE.Mesh(SPH,MAT.flesh);torso.scale.set(6.5,7.5,5);torso.position.set(0,7,0);torso.frustumCulled=false;B.add(torso);
-  var maw=new THREE.Mesh(SPH,MAT.maw);maw.scale.set(3.4,2.1,1.7);maw.position.set(0,5,4.2);maw.frustumCulled=false;B.add(maw);
+  var torso=new THREE.Mesh(SPH,BM.flesh);torso.scale.set(6.5,7.5,5);torso.position.set(0,7,0);torso.frustumCulled=false;B.add(torso);
+  var maw=new THREE.Mesh(SPH,BM.maw);maw.scale.set(3.4,2.1,1.7);maw.position.set(0,5,4.2);maw.frustumCulled=false;B.add(maw);
   for(i=0;i<14;i++){
-    var an=i/14*Math.PI*2,tt=new THREE.Mesh(CONE,MAT.tooth);
+    var an=i/14*Math.PI*2,tt=new THREE.Mesh(CONE,BM.tooth);
     tt.scale.set(2.4,3.2,2.4);tt.position.set(Math.cos(an)*3.1,5+Math.sin(an)*1.8,5.3);tt.rotation.x=Math.PI/2;tt.frustumCulled=false;B.add(tt);
   }
   for(i=0;i<7;i++){
-    var ey=new THREE.Mesh(SPH,MAT.eye);ey.scale.setScalar(.7+Math.random()*.6);
+    var ey=new THREE.Mesh(SPH,BM.eye);ey.scale.setScalar(.7+Math.random()*.6);
     ey.position.set((Math.random()*2-1)*3.8,8.5+Math.random()*3.5,3.8+Math.random()*.8);ey.frustumCulled=false;B.add(ey);
   }
   BOSS.arms=[];
   for(i=0;i<10;i++){
     var ag=new THREE.Group();ag.position.set((Math.random()*2-1)*5,6+Math.random()*4,2);
     ag.rotation.y=(Math.random()*2-1)*1.1;ag.userData.bx=-(Math.random()*.9);ag.rotation.x=ag.userData.bx;
-    mk(ag,MAT.flesh,-.45,.45,-.45,.45,0,13);mk(ag,MAT.hand,-.9,.9,-.7,.7,13,15);
+    mk(ag,BM.flesh,-.45,.45,-.45,.45,0,13);mk(ag,BM.hand,-.9,.9,-.7,.7,13,15);
     B.add(ag);BOSS.arms.push(ag);
   }
   B.scale.setScalar(1.4);
@@ -1893,7 +1901,7 @@ var views={},curView='main';
 Array.prototype.forEach.call(document.querySelectorAll('.view'),function(v){views[v.getAttribute('data-v')]=v;});
 var NOTES=['It remembers every run.','Nobody has seen what is behind you and kept running.','The hands are not the worst of it.','You are faster than you think. So is it.','Do not look back. The camera will do it for you.'];
 var screenTO=0;
-var MODENOTE={baby:'You cannot die. The gun never cools. Shields never run out. No score is kept.',normal:'The standard nightmare.',nightmare:'One life. Faster. The gun recharges slowly. Double score. Reach 3000 for the seal.'};
+var MODENOTE={baby:'You cannot die. The gun never cools. Shields never run out. No score is kept.',normal:'The standard nightmare.',nightmare:'One life. Faster. The gun recharges slowly. Double score. Reach 3000 points for the seal.'};
 function syncMode(){
   Array.prototype.forEach.call(document.querySelectorAll('[data-act=diff]'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-d')===CFG.diff));});
   $('modeNote').textContent=MODENOTE[CFG.diff]||'';
@@ -2081,7 +2089,7 @@ function toMenu(){
   if(AU.ctx&&AU.ctx.state==='suspended')AU.ctx.resume();
   $('hud').hidden=true;$('gunbtn').hidden=true;$('shieldbtn').hidden=true;$('hint').hidden=true;skEl.hidden=true;SK.on=false;
   var ff=$('fade');ff.style.transition='none';ff.style.opacity=1;void ff.offsetWidth;ff.style.transition='opacity .7s';ff.style.opacity=0;
-  resetTo('title');camS=0;
+  resetTo('title');camS=0;TF.phase=0;TF.t=0;
   showView('main');
 }
 function act(a,el){
@@ -2193,6 +2201,7 @@ function die(kind){
   var D=DFC(),sc=Math.floor(P.dist*D.mult);
   P.score=sc;P.isBest=false;
   if(D.keep){
+    if(D.id==='nightmare'&&sc>=3000)REC.seal=true;
     var isBest=sc>(D.id==='nightmare'?REC.bestN:REC.best);
     P.isBest=isBest;
     REC.runs++;REC.total+=Math.floor(P.dist);REC.shots+=P.shots;REC.skillsOk+=P.skillsOk;REC.skillsBad+=P.skillsBad;
@@ -2226,6 +2235,7 @@ function doDash(d){
 }
 function earnSeal(){
   REC.seal=true;save('ymr-rec',REC);toast('Nightmare seal earned');sRoar();P.shake=1.4;P.flash=1;
+  var sp=$('sealpop');sp.innerHTML=$('seal').innerHTML;sp.className='layer';void sp.offsetWidth;sp.className='layer go';
 }
 function raiseShield(){
   if(state!=='play'||P.shieldState!=='ready')return;
@@ -2387,7 +2397,7 @@ function simulate(dt){
   }
   if(state==='play'&&!P.grounded&&P.y<-3)portalFall();
   P.dist=Math.max(0,-P.z-P.off);
-  if(state==='play'&&P.diff==='nightmare'&&!REC.seal&&P.dist>=3000)earnSeal();
+  if(state==='play'&&P.diff==='nightmare'&&!REC.seal&&P.dist*DIFFS.nightmare.mult>=3000)earnSeal();
   if(state==='play'&&P.boss===0&&P.dist>=2000)startBoss();
   var tc=chunkAt(P.z),tn=!!(tc&&tc.tun);
   if(tn!==!!P.tun){P.tun=tn;if(state==='play'){if(tn){toast('The walls close in.');taunt('boss');sRoar();P.shake=.8;}else{toast('It lets you go. For now.');portalFx();tone(220,40,.8,.45,'sawtooth',true);squelch(.5);}}}
@@ -2593,7 +2603,7 @@ function ease(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);}
 render.lastD=-1;
 function render(dt){
   var ghost=state==='title';
-  var zi=Math.floor(P.dist/450)%ZONES.length,Z=ZONES[zi],k=1-Math.exp(-dt*1.2);
+  var zi=ghost?TF.z%ZONES.length:Math.floor(P.dist/450)%ZONES.length,Z=ZONES[zi],k=1-Math.exp(-dt*(ghost?.7:.8));
   U.uColA.value.lerp(Z.a,k);U.uColB.value.lerp(Z.b,k);U.uFogC.value.lerp(Z.f,k);
   scene.background.copy(U.uFogC.value);
   U.uTime.value=T;
@@ -2747,6 +2757,13 @@ function render(dt){
 }
 
 /* -------------------------------------------------------------------- loop */
+var TF={t:0,phase:0,z:0};
+function titleScenes(dt){
+  var f=$('fade');TF.t+=dt;
+  if(TF.phase===0&&(TF.t>13||P.dist>1300)){TF.phase=1;TF.t=0;f.style.transition='opacity .9s';f.style.opacity=1;}
+  else if(TF.phase===1&&TF.t>1){resetTo('title');TF.z++;TF.phase=2;TF.t=0;f.style.opacity=0;}
+  else if(TF.phase===2&&TF.t>1.2){TF.phase=0;TF.t=0;}
+}
 var PERF={t:0,n:0};
 function frame(now){
   requestAnimationFrame(frame);
@@ -2770,7 +2787,7 @@ function frame(now){
   if(state==='play'||state==='title'||state==='dying'){
     simulate(dt);
     ensureChunks(false);
-    if(state==='title'&&P.dist>1400)resetTo('title');
+    if(state==='title')titleScenes(dt);
   }else if(state==='intro'){
     updateIntro(dt);ensureChunks(false);
     P.beatT+=dt;
