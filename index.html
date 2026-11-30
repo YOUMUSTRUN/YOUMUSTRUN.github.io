@@ -1,9 +1,6 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>YOU MUST RUN</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
 /* Layout: full-bleed WebGL stage with HUD in the corners. The menu is a two-column "file" (actions left, dossier right) over a live attract-mode run. */
@@ -225,9 +222,6 @@ code{font-family:var(--font-mono);background:rgba(255,255,255,.07);padding:1px 5
 @media (max-width:820px){.view{grid-template-columns:minmax(0,1fr);gap:20px}.dossier{align-self:stretch}.setrow{grid-template-columns:84px minmax(0,1fr) 40px}.setrow.chk{grid-template-columns:84px 1fr}}
 @media (prefers-reduced-motion:reduce){.logo,#deadTitle{animation:none}#fade{transition:none}#cam.laugh{animation:none}.mi{transition:none}}
 </style>
-</head>
-<body>
-
 
 <div id="app">
   <canvas id="gl"></canvas>
@@ -549,7 +543,7 @@ var DIFFS={
   nightmare:{id:'nightmare',name:'Nightmare',spd:1.22,gun:2.8,gunBoss:.3,hp:1,inf:false,never:false,keep:true,mult:2,fx:1.4,dbias:1.5,gapAdd:1}
 };
 function DFC(){return DIFFS[(P&&P.diff)||CFG.diff]||DIFFS.normal;}
-var REC={best:0,runs:0,total:0,falls:0,caught:0,shots:0,skillsOk:0,skillsBad:0,flesh:0,bosses:0,bestN:0,seal:false,cuts:0,ate:0,babyHits:0,seals:{},god:false,last:null};
+var REC={best:0,runs:0,total:0,falls:0,caught:0,shots:0,skillsOk:0,skillsBad:0,flesh:0,bosses:0,bestN:0,seal:false,cuts:0,ate:0,babyHits:0,seals:{},god:false,closeT:0,skOk:0,last:null};
 var cfgSaved=false;
 function load(key,obj){try{var raw=localStorage.getItem(key);if(!raw)return false;var j=JSON.parse(raw);if(j)for(var k in j)if(k in obj)obj[k]=j[k];return true;}catch(e){return false;}}
 function save(key,obj){try{localStorage.setItem(key,JSON.stringify(obj));}catch(e){}}
@@ -1946,10 +1940,10 @@ var SEAL_DEFS=[
   {id:'sharp',name:'Sharpshooter',goal:10,desc:'Land {goal} gun hits in a row'},
   {id:'handcut',name:'Handcutter',goal:25,desc:'Shoot {goal} hands and arms'},
   {id:'glutton',name:'Gluttony',goal:5,desc:'Eat monster flesh {goal} times'},
-  {id:'steady',name:'Steady Hands',goal:10,desc:'Pass {goal} skill checks in a row'},
+  {id:'steady',name:'Steady Hands',goal:10,desc:'Pass {goal} skill checks in total'},
   {id:'bunny',name:'Bunny',goal:12,desc:'Build a +{goal} speed bonus from hops'},
   {id:'faith',name:'Faith',goal:20,desc:'Fall through {goal} pit portals'},
-  {id:'closer',name:'Closer',goal:60,desc:'Survive {goal} seconds with 2 injuries'},
+  {id:'closer',name:'Closer',goal:30,desc:'Spend {goal} seconds in total with 2 injuries'},
   {id:'shieldb',name:'Shield Bearer',goal:1000,desc:'Block a hit with the shield, then reach {goal} m'},
   {id:'humble',name:'Humble',goal:25,desc:'Get hit {goal} times in Bitch baby mode'}
 ];
@@ -1992,10 +1986,10 @@ function sealMet(d){
     case 'sharp':return P.hitStreak>=g;
     case 'handcut':return REC.cuts>=g;
     case 'glutton':return REC.ate>=g;
-    case 'steady':return P.skStreak>=g;
+    case 'steady':return REC.skOk>=g;
     case 'bunny':return P.mom>=g;
     case 'faith':return REC.falls>=g;
-    case 'closer':return P.closeT>=g;
+    case 'closer':return REC.closeT>=g;
     case 'shieldb':return P.shBlock&&P.dist>=g;
   }
   return false;
@@ -2026,7 +2020,7 @@ function renderSeals(){
   g.appendChild(a2);g.appendChild(b2);g.appendChild(c2);ol.appendChild(g);
 }
 function sealProg(d){
-  var m={marathon:REC.total,handcut:REC.cuts,glutton:REC.ate,faith:REC.falls,humble:REC.babyHits,deicide:REC.bosses}[d.id];
+  var m={marathon:REC.total,handcut:REC.cuts,glutton:REC.ate,faith:REC.falls,humble:REC.babyHits,deicide:REC.bosses,steady:REC.skOk,closer:Math.floor(REC.closeT)}[d.id];
   return m===undefined?'Locked':Math.min(m,d.goal)+' / '+d.goal;
 }
 function isGodName(n){
@@ -2536,7 +2530,7 @@ function simulate(dt){
   }
   if(state==='play'&&!P.grounded&&P.y<-3)portalFall();
   P.dist=Math.max(0,-P.z-P.off);
-  if(state==='play'){P.sealT-=dt;if(P.sealT<=0){P.sealT=.5;checkSeals();}if(P.dread>=2)P.closeT+=dt;}
+  if(state==='play'){P.sealT-=dt;if(P.sealT<=0){P.sealT=.5;checkSeals();}if(P.dread>=2&&DFC().keep)REC.closeT=(REC.closeT||0)+dt;}
   if(state==='play'&&P.boss===0&&P.dist>=2000)startBoss();
   var tc=chunkAt(P.z),tn=!!(tc&&tc.tun);
   if(tn!==!!P.tun){P.tun=tn;if(state==='play'){if(tn){toast('The walls close in.');taunt('boss');sRoar();P.shake=.8;}else{toast('It lets you go. For now.');portalFx();tone(220,40,.8,.45,'sawtooth',true);squelch(.5);}}}
@@ -2636,7 +2630,7 @@ function endSkill(ok){
   SK.hideAt=T+.55;
   SK.next=P.runT+Math.max(8,22-P.runT*.04)+Math.random()*7;
   if(ok){
-    P.skillsOk++;P.skStreak++;
+    P.skillsOk++;P.skStreak++;cnt('skOk');
     if(P.dread>0){P.dread--;updatePips();}else P.inv=Math.max(P.inv,1.6);
     tone(170,340,.45,.35,'triangle',true);burst(500,120,2,.35,.3,'lowpass');
   }else{
@@ -2958,5 +2952,4 @@ requestAnimationFrame(function(t){last=t;requestAnimationFrame(frame);});
 })();
 </script>
 
-</body>
-</html>
+</body></html>
