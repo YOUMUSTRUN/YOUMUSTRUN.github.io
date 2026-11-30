@@ -183,6 +183,10 @@ code{font-family:var(--font-mono);background:rgba(255,255,255,.07);padding:1px 5
 #intro.out{opacity:0}
 #introText p{animation:fadein .7s both}
 /* v7 seals */
+#sealBar{position:fixed;top:14px;right:max(16px,env(safe-area-inset-right,0px));z-index:2;display:flex;flex-direction:column;flex-wrap:wrap-reverse;align-content:flex-start;gap:8px;max-height:calc(100vh - 28px - min(46vh,400px));pointer-events:none}
+#sealBar .sb{width:54px;height:54px;filter:drop-shadow(0 0 8px rgba(255,30,20,.55));pointer-events:auto}
+#sealBar .sb svg{width:100%;height:100%}
+@media (max-width:820px){#sealBar .sb{width:38px;height:38px}}
 .sealist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13px;max-height:56vh;overflow:auto}
 .sealist li{display:grid;grid-template-columns:130px 1fr auto;gap:10px;border-bottom:1px solid var(--faint);padding:5px 0;opacity:.5}
 .sealist li.got{opacity:1;color:var(--blood)}
@@ -204,7 +208,7 @@ code{font-family:var(--font-mono);background:rgba(255,255,255,.07);padding:1px 5
 .manic{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:0;display:flex;align-items:flex-end;gap:12px;pointer-events:none;z-index:2;opacity:0}
 .manic.in{animation:manicin 1.3s steps(7,end) .4s both}
 @keyframes manicin{from{opacity:0}to{opacity:1}}
-.manic .fig{height:min(40vh,340px);width:auto;filter:drop-shadow(0 0 16px rgba(255,40,30,.4));animation:jit 3.4s steps(1) infinite}
+.manic .fig{pointer-events:auto;cursor:pointer;height:min(40vh,340px);width:auto;filter:drop-shadow(0 0 16px rgba(255,40,30,.4));animation:jit 3.4s steps(1) infinite}
 .manicbox{max-width:260px;margin-bottom:min(27vh,230px);border:1px solid var(--blood);background:rgba(0,0,0,.85);padding:10px 12px;font-size:13px;line-height:1.5;color:var(--fg);min-height:3.4em;position:relative}
 .manicbox::after{content:"";position:absolute;right:-8px;bottom:14px;border:8px solid transparent;border-left-color:var(--blood);border-right:0}
 #sealG{right:calc(max(16px,env(safe-area-inset-right,0px)) + 92px)}
@@ -483,8 +487,7 @@ code{font-family:var(--font-mono);background:rgba(255,255,255,.07);padding:1px 5
       <aside class="dossier"><div class="dtag">Run in progress</div><dl><dt>Distance</dt><dd id="pDist">0 m</dd><dt>Injuries</dt><dd id="pInj">0 / 3</dd><dt>Shots</dt><dd id="pShots">0</dd></dl></aside>
     </section>
 
-    <div id="sealG" hidden></div>
-    <div id="seal" hidden title="Nightmare seal: 3000 points on Nightmare"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#140000" stroke="#ff2a1f" stroke-width="3"/><circle cx="50" cy="50" r="39" fill="none" stroke="#8d0b08" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M16 50 Q50 20 84 50 Q50 80 16 50Z" fill="none" stroke="#ff2a1f" stroke-width="3"/><circle cx="50" cy="50" r="11" fill="#ff2a1f"/><ellipse cx="50" cy="50" rx="3" ry="9" fill="#140000"/><text x="50" y="15" text-anchor="middle" font-size="8" fill="#ff2a1f" font-family="monospace" letter-spacing="1.5">NIGHTMARE</text><text x="50" y="92" text-anchor="middle" font-size="9" fill="#ff2a1f" font-family="monospace" letter-spacing="2">3000</text></svg></div>
+    <div id="sealBar" hidden></div>
     <div class="manic" id="manic" hidden><div class="manicbox"><span id="manicTxt"></span></div><svg class="fig" viewBox="0 0 60 160" aria-hidden="true"><use href="#figSym"/></svg></div>
 
     <!-- dead -->
@@ -1945,8 +1948,12 @@ var SEAL_DEFS=[
   {id:'faith',name:'Faith',goal:20,desc:'Fall through {goal} pit portals'},
   {id:'closer',name:'Closer',goal:30,desc:'Spend {goal} seconds in total with 2 injuries'},
   {id:'shieldb',name:'Shield Bearer',goal:1000,desc:'Block a hit with the shield, then reach {goal} m'},
-  {id:'humble',name:'Humble',goal:25,desc:'Get hit {goal} times in Bitch baby mode'}
+  {id:'humble',name:'Humble',goal:25,desc:'Get hit {goal} times in Bitch baby mode'},
+  {id:'hello',name:'Hello!',goal:0,desc:'Click Manic'},
+  {id:'music',name:'mmm... music....',goal:0,desc:'Select a soundtrack'},
+  {id:'loud',name:'Loud and clear!',goal:0,desc:'Open How to survive'}
 ];
+var EVENT_SEALS={hello:1,music:1,loud:1};
 function sealDefs(){
   var o=[],ov=BCFG.seals||{};
   SEAL_DEFS.forEach(function(d){
@@ -1959,7 +1966,7 @@ function sealDefs(){
 function sealCount(){var n=0;sealDefs().forEach(function(d){if(REC.seals[d.id])n++;});return n;}
 function cnt(k){if(DFC().keep)REC[k]=(REC[k]||0)+1;}
 function sealSvg(label,sub,god){
-  var c='#ff2a1f',fs=label.length>8?7:(label.length>5?9:13);
+  var c='#ff2a1f',fs=label.length>12?4.6:(label.length>8?6.5:(label.length>5?9:13));
   return '<svg viewBox="0 0 100 100"'+(god?' class="rgbsvg"':'')+' aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#140000" stroke="'+c+'" stroke-width="3"/><circle cx="50" cy="50" r="39" fill="none" stroke="#8d0b08" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M16 50 Q50 20 84 50 Q50 80 16 50Z" fill="none" stroke="'+c+'" stroke-width="3"/><circle cx="50" cy="50" r="11" fill="'+c+'"/><ellipse cx="50" cy="50" rx="3" ry="9" fill="#140000"/><text x="50" y="17" text-anchor="middle" font-size="'+fs+'" fill="'+c+'" font-family="monospace" letter-spacing="1">'+label.toUpperCase()+'</text><text x="50" y="92" text-anchor="middle" font-size="8" fill="'+c+'" font-family="monospace" letter-spacing="2">'+(sub||'SEAL')+'</text></svg>';
 }
 function sealPop(label,sub,god){
@@ -1991,18 +1998,35 @@ function sealMet(d){
     case 'faith':return REC.falls>=g;
     case 'closer':return REC.closeT>=g;
     case 'shieldb':return P.shBlock&&P.dist>=g;
+    case 'hello':case 'music':case 'loud':return false;
   }
   return false;
 }
+function awardSeal(id){
+  var d=null;sealDefs().forEach(function(x){if(x.id===id)d=x;});
+  if(!d||REC.seals[id])return false;
+  REC.seals[id]=true;save('ymr-rec',REC);toast('Seal earned: '+d.name);sealPop(d.name,'SEAL');
+  tone(220,880,.6,.4,'triangle');tone(330,1320,.6,.25,'triangle');
+  renderSealBar();
+  if(!REC.god&&sealCount()>=sealDefs().length){
+    REC.god=true;save('ymr-rec',REC);
+    setTimeout(function(){sealPop('GOD','UNLOCKED',true);toast('GOD seal. RGB UI and the RGB name are yours.');sRoar();syncSettings();renderSealBar();},2600);
+  }
+  return true;
+}
 function checkSeals(){
   if(!P)return;
-  var defs=sealDefs(),got=null;
-  defs.forEach(function(d){if(!REC.seals[d.id]&&sealMet(d)){REC.seals[d.id]=true;got=d;
-    save('ymr-rec',REC);toast('Seal earned: '+d.name);sealPop(d.name,'SEAL');tone(220,880,.6,.4,'triangle');tone(330,1320,.6,.25,'triangle');}});
-  if(got&&!REC.god&&sealCount()>=defs.length){
-    REC.god=true;save('ymr-rec',REC);
-    setTimeout(function(){sealPop('GOD','UNLOCKED',true);toast('GOD seal. RGB UI and the RGB name are yours.');sRoar();syncSettings();},2600);
-  }
+  sealDefs().forEach(function(d){if(!REC.seals[d.id]&&!EVENT_SEALS[d.id]&&sealMet(d))awardSeal(d.id);});
+}
+function renderSealBar(){
+  var b=$('sealBar');b.innerHTML='';
+  var defs=sealDefs();
+  if(REC.god){var g=document.createElement('div');g.className='sb';g.title='GOD';g.innerHTML=sealSvg('GOD','',true);b.appendChild(g);}
+  defs.forEach(function(d){
+    if(!REC.seals[d.id])return;
+    var e=document.createElement('div');e.className='sb';e.title=d.name+': '+d.desc;e.innerHTML=sealSvg(d.name,'SEAL');b.appendChild(e);
+  });
+  b.hidden=!b.children.length||curView!=='main';
 }
 function renderSeals(){
   var ol=$('sealList');ol.innerHTML='';
@@ -2021,7 +2045,7 @@ function renderSeals(){
 }
 function sealProg(d){
   var m={marathon:REC.total,handcut:REC.cuts,glutton:REC.ate,faith:REC.falls,humble:REC.babyHits,deicide:REC.bosses,steady:REC.skOk,closer:Math.floor(REC.closeT)}[d.id];
-  return m===undefined?'Locked':Math.min(m,d.goal)+' / '+d.goal;
+  return m===undefined?(EVENT_SEALS[d.id]?'Hidden':'Locked'):Math.min(m,d.goal)+' / '+d.goal;
 }
 function isGodName(n){
   var l=BCFG.godNames||[];n=(n||'').toLowerCase();
@@ -2063,11 +2087,19 @@ function menuRamp(dt){
 }
 /* Manic's message */
 var MAN={t:0,n:-1,msg:'hey guys, sorry for the update delay, i have been busy, much love -Manic'};
+var HELLOS=['hello!','hi!','oh! hey!','you found me'];
+function manicClick(){
+  awardSeal('hello');
+  MAN.held=true;$('manicTxt').textContent=HELLOS[Math.floor(Math.random()*HELLOS.length)];
+  tone(660,990,.12,.2,'sine');
+}
+$('manic').addEventListener('click',manicClick);
 function manicStart(){
-  MAN.t=0;MAN.n=-1;$('manicTxt').textContent='';
+  MAN.held=false;MAN.t=0;MAN.n=-1;$('manicTxt').textContent='';
   var m=$('manic');m.classList.remove('in');void m.offsetWidth;m.classList.add('in');
 }
 function manicTick(dt){
+  if(MAN.held)return;
   if(curView!=='main'||state==='play'||state==='intro')return;
   MAN.t+=dt;
   var n=Math.max(0,Math.min(MAN.msg.length,Math.floor((MAN.t-1.7)*30)));
@@ -2082,7 +2114,8 @@ function showView(name){
   screenEl.classList.remove('out');
   screenEl.scrollTop=0;
   menuMusic(name!=='pause');
-  $('manic').hidden=name!=='main';$('seal').hidden=!(name==='main'&&REC.seals.nightmare);$('sealG').hidden=!(name==='main'&&REC.god);
+  $('manic').hidden=name!=='main';$('sealBar').hidden=name!=='main';renderSealBar();
+  if(name==='howto')awardSeal('loud');
   if(name==='seals')renderSeals();
   if(name==='main'){manicStart();syncMode();$('dBestN').textContent=REC.bestN+' pts';
     $('dRuns').textContent=REC.runs;$('dBest').textContent=REC.best+' m';
@@ -2243,7 +2276,7 @@ function act(a,el){
   else if(a==='preset'){var q=+el.getAttribute('data-q');var pr=PRESETS[q];for(var k in pr)CFG[k]=pr[k];CFG.quality=q;save('ymr-cfg',CFG);applyOpts();syncSettings();}
   else if(a==='opt'){CFG[el.getAttribute('data-k')]=+el.getAttribute('data-v');setCustom();applyOpts();}
   else if(a==='src'){CFG.source=el.getAttribute('data-s');save('ymr-cfg',CFG);renderTracks();}
-  else if(a==='track'){var i=+el.getAttribute('data-i');MUS.pick=(MUS.pick===i)?-1:i;renderTracks();}
+  else if(a==='track'){var i=+el.getAttribute('data-i');MUS.pick=(MUS.pick===i)?-1:i;renderTracks();if(MUS.pick>=0)awardSeal('music');}
 }
 screenEl.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('[data-act]');
@@ -2941,7 +2974,6 @@ function frame(now){
 }
 
 if(REC.seal)REC.seals.nightmare=true;
-$('sealG').innerHTML=sealSvg('GOD','',true);
 applyOpts();
 loadTrackList();
 resetTo('title');
