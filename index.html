@@ -1,6 +1,9 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>YOU MUST RUN</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
 /* Layout: full-bleed WebGL stage with HUD in the corners. The menu is a two-column "file" (actions left, dossier right) over a live attract-mode run. */
@@ -182,13 +185,24 @@ code{font-family:var(--font-mono);background:rgba(255,255,255,.07);padding:1px 5
 #intro{transition:opacity .8s}
 #intro.out{opacity:0}
 #introText p{animation:fadein .7s both}
+/* v7 seals */
+.sealist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13px;max-height:56vh;overflow:auto}
+.sealist li{display:grid;grid-template-columns:130px 1fr auto;gap:10px;border-bottom:1px solid var(--faint);padding:5px 0;opacity:.5}
+.sealist li.got{opacity:1;color:var(--blood)}
+.sealist li b{font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.sealist li em{font-style:normal;color:var(--dim,#8a7a7a);white-space:nowrap}
+.sealist li.god.got b,.rgbname{background:linear-gradient(90deg,#ff2a2a,#ffd02a,#2aff6a,#2ad4ff,#6a2aff,#ff2ad4,#ff2a2a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:rgbmove 2s linear infinite}
+@keyframes rgbmove{to{background-position:200% 0}}
+.rgbsvg{animation:rgbhue 3s linear infinite}
+@keyframes rgbhue{to{filter:hue-rotate(360deg)}}
+@media (max-width:640px){.sealist li{grid-template-columns:1fr auto}.sealist li span{grid-column:1/3;order:3}}
 /* v6 */
 #sealpop{left:50%;top:36%;inset:auto;position:absolute;width:min(46vw,260px);height:min(46vw,260px);margin:0;transform:translate(-50%,-50%);opacity:0;filter:drop-shadow(0 0 30px #ff2a1f)}
 #sealpop svg{width:100%;height:100%}
 #sealpop.go{animation:sealpop 3.8s ease both}
 @keyframes sealpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}8%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}16%{transform:translate(-50%,-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.08)}}
 .modebox{display:flex;flex-direction:column;gap:8px;margin-top:4px}
-#seal{position:fixed;top:14px;right:max(16px,env(safe-area-inset-right,0px));width:84px;height:84px;z-index:2;pointer-events:none;filter:drop-shadow(0 0 12px rgba(255,30,20,.6));animation:sealp 3s ease-in-out infinite}
+#seal,#sealG{position:fixed;top:14px;right:max(16px,env(safe-area-inset-right,0px));width:84px;height:84px;z-index:2;pointer-events:none;filter:drop-shadow(0 0 12px rgba(255,30,20,.6));animation:sealp 3s ease-in-out infinite}
 @keyframes sealp{50%{filter:drop-shadow(0 0 22px rgba(255,30,20,.95))}}
 .manic{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:0;display:flex;align-items:flex-end;gap:12px;pointer-events:none;z-index:2;opacity:0}
 .manic.in{animation:manicin 1.3s steps(7,end) .4s both}
@@ -196,7 +210,8 @@ code{font-family:var(--font-mono);background:rgba(255,255,255,.07);padding:1px 5
 .manic .fig{height:min(40vh,340px);width:auto;filter:drop-shadow(0 0 16px rgba(255,40,30,.4));animation:jit 3.4s steps(1) infinite}
 .manicbox{max-width:260px;margin-bottom:min(27vh,230px);border:1px solid var(--blood);background:rgba(0,0,0,.85);padding:10px 12px;font-size:13px;line-height:1.5;color:var(--fg);min-height:3.4em;position:relative}
 .manicbox::after{content:"";position:absolute;right:-8px;bottom:14px;border:8px solid transparent;border-left-color:var(--blood);border-right:0}
-@media (max-width:820px){#seal{width:60px;height:60px}.manic .fig{height:24vh}.manicbox{max-width:50vw;margin-bottom:14vh;font-size:12px}}
+#sealG{right:calc(max(16px,env(safe-area-inset-right,0px)) + 92px)}
+@media (max-width:820px){#seal,#sealG{width:60px;height:60px}#sealG{right:calc(max(16px,env(safe-area-inset-right,0px)) + 68px)}.manic .fig{height:24vh}.manicbox{max-width:50vw;margin-bottom:14vh;font-size:12px}}
 #scarefx{overflow:hidden}
 .sc-fig{position:absolute;bottom:0;height:80vh;width:auto;filter:drop-shadow(0 0 22px rgba(255,20,10,.5));animation:scfig .75s steps(1) both}
 @keyframes scfig{0%{opacity:0}8%{opacity:1}50%{opacity:1;transform:translateX(6px)}58%{opacity:0}66%{opacity:1}100%{opacity:0}}
@@ -210,6 +225,9 @@ code{font-family:var(--font-mono);background:rgba(255,255,255,.07);padding:1px 5
 @media (max-width:820px){.view{grid-template-columns:minmax(0,1fr);gap:20px}.dossier{align-self:stretch}.setrow{grid-template-columns:84px minmax(0,1fr) 40px}.setrow.chk{grid-template-columns:84px 1fr}}
 @media (prefers-reduced-motion:reduce){.logo,#deadTitle{animation:none}#fade{transition:none}#cam.laugh{animation:none}.mi{transition:none}}
 </style>
+</head>
+<body>
+
 
 <div id="app">
   <canvas id="gl"></canvas>
@@ -270,6 +288,7 @@ code{font-family:var(--font-mono);background:rgba(255,255,255,.07);padding:1px 5
           <button class="mi" type="button" data-act="howto"><b>How to survive</b><i>Controls and rules</i></button>
           <button class="mi" type="button" data-act="settings"><b>Settings</b><i>Sound, flashing, quality</i></button>
           <button class="mi" type="button" data-act="records"><b>Records</b><i>What you left behind</i></button>
+          <button class="mi" type="button" data-act="seals"><b>Seals</b><i>Achievements</i></button>
           <button class="mi" type="button" data-act="board"><b>Daily board</b><i>Furthest today</i></button>
           <button class="mi" type="button" data-act="music"><b>Soundtrack</b><i id="mMusicSub">Reading music folder</i></button>
           <button class="mi" type="button" data-act="credits"><b>Credits</b><i>Who made this possible</i></button>
@@ -337,6 +356,7 @@ code{font-family:var(--font-mono);background:rgba(255,255,255,.07);padding:1px 5
         <label class="setrow"><span>Master</span><input type="range" id="sMaster" min="0" max="100"><output id="oMaster"></output></label>
         <label class="setrow"><span>Music</span><input type="range" id="sMusic" min="0" max="100"><output id="oMusic"></output></label>
         <label class="setrow"><span>Effects</span><input type="range" id="sSfx" min="0" max="100"><output id="oSfx"></output></label>
+        <label class="setrow chk"><span>RGB UI</span><span><input type="checkbox" id="sRgb" disabled> Rainbow interface (GOD seal)</span></label>
         <label class="setrow chk"><span>Flashing</span><span><input type="checkbox" id="sReduce"> Reduce flashing and shake</span></label>
         <div class="setrow chk"><span>Audio</span><span><span id="auStatus">-</span> <button type="button" class="seg-b" data-act="atest" style="background:none;border:1px solid var(--dim);color:var(--fg);font:inherit;padding:4px 10px;cursor:pointer">Test sound</button></span></div>
         <p class="kick">Performance</p>
@@ -390,6 +410,19 @@ code{font-family:var(--font-mono);background:rgba(255,255,255,.07);padding:1px 5
     </section>
 
     <!-- credits -->
+    <section class="view" data-v="seals">
+      <div class="col">
+        <h2 class="vh">Seals</h2>
+        <ol class="sealist" id="sealList"></ol>
+        <button class="mi sm" type="button" data-act="back" data-af><b>Back</b></button>
+      </div>
+      <aside class="dossier" aria-label="About seals">
+        <div class="dtag">About seals</div>
+        <p class="dnote">Seals are earned in Normal and Nightmare runs. Bitch baby runs count for Humble only.</p>
+        <p class="dnote">Earn every seal for the GOD seal: an RGB interface setting, and an RGB name on the daily board once the host adds your name to config.json.</p>
+      </aside>
+    </section>
+
     <section class="view" data-v="credits">
       <div class="col">
         <h2 class="vh">Credits</h2>
@@ -456,6 +489,7 @@ code{font-family:var(--font-mono);background:rgba(255,255,255,.07);padding:1px 5
       <aside class="dossier"><div class="dtag">Run in progress</div><dl><dt>Distance</dt><dd id="pDist">0 m</dd><dt>Injuries</dt><dd id="pInj">0 / 3</dd><dt>Shots</dt><dd id="pShots">0</dd></dl></aside>
     </section>
 
+    <div id="sealG" hidden></div>
     <div id="seal" hidden title="Nightmare seal: 3000 points on Nightmare"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#140000" stroke="#ff2a1f" stroke-width="3"/><circle cx="50" cy="50" r="39" fill="none" stroke="#8d0b08" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M16 50 Q50 20 84 50 Q50 80 16 50Z" fill="none" stroke="#ff2a1f" stroke-width="3"/><circle cx="50" cy="50" r="11" fill="#ff2a1f"/><ellipse cx="50" cy="50" rx="3" ry="9" fill="#140000"/><text x="50" y="15" text-anchor="middle" font-size="8" fill="#ff2a1f" font-family="monospace" letter-spacing="1.5">NIGHTMARE</text><text x="50" y="92" text-anchor="middle" font-size="9" fill="#ff2a1f" font-family="monospace" letter-spacing="2">3000</text></svg></div>
     <div class="manic" id="manic" hidden><div class="manicbox"><span id="manicTxt"></span></div><svg class="fig" viewBox="0 0 60 160" aria-hidden="true"><use href="#figSym"/></svg></div>
 
@@ -506,7 +540,7 @@ try{
 
 /* ---------------------------------------------------------------- settings */
 var reduceMQ=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
-var CFG={name:'',master:.8,music:.7,sfx:.9,reduce:false,quality:1,source:'auto',res:72,view:1,sky:1,particles:true,grain:true,adaptive:false,fps:false,diff:'normal'};
+var CFG={name:'',master:.8,music:.7,sfx:.9,reduce:false,quality:1,source:'auto',res:72,view:1,sky:1,particles:true,grain:true,adaptive:false,fps:false,diff:'normal',rgb:false};
 var PRESETS=[{res:50,view:0,sky:0,particles:false,grain:false},{res:72,view:1,sky:1,particles:true,grain:true},{res:100,view:2,sky:2,particles:true,grain:true}];
 var resNow=72,SKY_MAX=12,ashPts=null;
 var DIFFS={
@@ -515,7 +549,7 @@ var DIFFS={
   nightmare:{id:'nightmare',name:'Nightmare',spd:1.22,gun:2.8,gunBoss:.3,hp:1,inf:false,never:false,keep:true,mult:2,fx:1.4,dbias:1.5,gapAdd:1}
 };
 function DFC(){return DIFFS[(P&&P.diff)||CFG.diff]||DIFFS.normal;}
-var REC={best:0,runs:0,total:0,falls:0,caught:0,shots:0,skillsOk:0,skillsBad:0,flesh:0,bosses:0,bestN:0,seal:false,last:null};
+var REC={best:0,runs:0,total:0,falls:0,caught:0,shots:0,skillsOk:0,skillsBad:0,flesh:0,bosses:0,bestN:0,seal:false,cuts:0,ate:0,babyHits:0,seals:{},god:false,last:null};
 var cfgSaved=false;
 function load(key,obj){try{var raw=localStorage.getItem(key);if(!raw)return false;var j=JSON.parse(raw);if(j)for(var k in j)if(k in obj)obj[k]=j[k];return true;}catch(e){return false;}}
 function save(key,obj){try{localStorage.setItem(key,JSON.stringify(obj));}catch(e){}}
@@ -1250,7 +1284,7 @@ function updateItems(dt){
     var it=ITEMS[i];it.t+=dt;
     it.m.position.y=.75+Math.sin(it.t*3)*.15;it.m.rotation.y+=dt*2;
     if(state==='play'&&Math.abs(P.z-it.z)<1.5&&Math.abs(P.x-it.x)<1.7&&P.y<1.8&&P.flesh<2){
-      P.flesh++;sGulp();toast('Monster flesh. If it catches you, you will eat this instead.');taunt('flesh');updateChips();
+      P.flesh++;cnt('ate');sGulp();toast('Monster flesh. If it catches you, you will eat this instead.');taunt('flesh');updateChips();
       scene.remove(it.m);ITEMS.splice(i,1);continue;
     }
     if(it.z>P.z+12){scene.remove(it.m);ITEMS.splice(i,1);}
@@ -1343,16 +1377,17 @@ function fire(){
   TRACER.position.set(P.x+.28,ey,P.z-.9-len/2);TRACER.scale.set(.06,.06,len);TRACER.visible=true;P.tracerT=.09;
   spellA.x=P.x+.28;spellA.y=ey;spellA.za=P.z-.9;spellA.zb=P.z-.9-len;SPELL.visible=true;
   sGun();
+  if(best)P.hitStreak++;else P.hitStreak=0;
   if(best&&best.boss){hitBoss();}
   else if(best){
     best.hit=true;
     if(best.hand){
       var bh=best.hand;bh.state='sink';bh.st=0;bh.y0s=Math.max(-9,bh.y);best.active=false;
       spawnDebris(bh.x,1,bh.z+2,14,MAT.hand);spawnDebris(bh.x,.8,bh.z+2,6,MAT.flesh);
-      pushMonster();
+      pushMonster();cnt('cuts');
       if(Math.random()<FLESH_CHANCE)spawnItem(bh.x,bh.z+2.5);
     }else if(best.arm){
-      best.arm.state='retract';best.arm.st=0;best.active=false;spawnDebris(best.arm.side*(best.arm.w-1),1.2,best.arm.z,10,MAT.flesh);
+      cnt('cuts');best.arm.state='retract';best.arm.st=0;best.active=false;spawnDebris(best.arm.side*(best.arm.w-1),1.2,best.arm.z,10,MAT.flesh);
     }
     else{
       best.mesh.visible=false;
@@ -1704,7 +1739,7 @@ function removeLimb(lb){
 }
 function endBoss(){
   var bx=BOSS.x,bz=BOSS.z;
-  clearBoss();P.boss=2;REC.bosses++;
+  clearBoss();P.boss=2;cnt('bosses');
   for(var q=0;q<5;q++)spawnDebris(bx+(Math.random()*2-1)*5,3+Math.random()*8,bz+4,18,q%2?MAT.flesh:MAT.tooth);
   sRoar();sChomp();P.shake=1;P.flash=1;
   if(P.dread>0){P.dread--;updatePips();}
@@ -1796,7 +1831,7 @@ function newPlayer(){
     jumpBuf:0,slideBuf:0,inv:0,stumble:0,dread:0,clean:0,shake:0,flash:0,flick:0,
     dist:0,phase:0,stepN:0,beatT:0,beatQ:0,deathKind:'',deathT:0,kick:0,whisperT:8,
     runT:0,camT:0,laughT:0,gapCur:60,gunCD:0,kick2:0,flashT:0,tracerT:0,handT:0,
-    shots:0,hits:0,skillsOk:0,skillsBad:0,portalCD:0,hop:0,mom:0,momShown:0,landT:9,dashT:0,dashDir:0,dashCD:0,staticT:0,boss:0,off:0,gunMax:1.3,tun:false,flesh:0,shieldState:'ready',shieldT:0,tauntT:12,armT:0,portal:false,diff:CFG.diff,tiltT:0,tiltDir:1,fovT:0,scareT:9,ev:{roar:false,chomp:false}};
+    shots:0,hits:0,skillsOk:0,skillsBad:0,portalCD:0,hop:0,mom:0,momShown:0,landT:9,dashT:0,dashDir:0,dashCD:0,staticT:0,boss:0,off:0,gunMax:1.3,tun:false,flesh:0,shieldState:'ready',shieldT:0,tauntT:12,armT:0,portal:false,diff:CFG.diff,tiltT:0,tiltDir:1,fovT:0,scareT:9,hitStreak:0,skStreak:0,hurt:0,closeT:0,shBlock:false,sealT:1,ev:{roar:false,chomp:false}};
 }
 function resetTo(newState){
   seed=Math.floor(Math.random()*99999)+1;
@@ -1900,6 +1935,111 @@ function startRun(){
 var views={},curView='main';
 Array.prototype.forEach.call(document.querySelectorAll('.view'),function(v){views[v.getAttribute('data-v')]=v;});
 var NOTES=['It remembers every run.','Nobody has seen what is behind you and kept running.','The hands are not the worst of it.','You are faster than you think. So is it.','Do not look back. The camera will do it for you.'];
+/* ----------------------------------------------------------------- seals */
+var SEAL_DEFS=[
+  {id:'nightmare',name:'Nightmare',goal:3000,desc:'Score {goal} points on Nightmare'},
+  {id:'firstblood',name:'First Blood',goal:500,desc:'Reach {goal} m on Normal'},
+  {id:'deep',name:'Deep',goal:2000,desc:'Reach {goal} m on Normal'},
+  {id:'marathon',name:'Marathon',goal:25000,desc:'Run {goal} m in total'},
+  {id:'untouched',name:'Untouched',goal:1000,desc:'Reach {goal} m on Normal with no injury'},
+  {id:'deicide',name:'Deicide',goal:1,desc:'Kill the boss'},
+  {id:'sharp',name:'Sharpshooter',goal:10,desc:'Land {goal} gun hits in a row'},
+  {id:'handcut',name:'Handcutter',goal:25,desc:'Shoot {goal} hands and arms'},
+  {id:'glutton',name:'Gluttony',goal:5,desc:'Eat monster flesh {goal} times'},
+  {id:'steady',name:'Steady Hands',goal:10,desc:'Pass {goal} skill checks in a row'},
+  {id:'bunny',name:'Bunny',goal:12,desc:'Build a +{goal} speed bonus from hops'},
+  {id:'faith',name:'Faith',goal:20,desc:'Fall through {goal} pit portals'},
+  {id:'closer',name:'Closer',goal:60,desc:'Survive {goal} seconds with 2 injuries'},
+  {id:'shieldb',name:'Shield Bearer',goal:1000,desc:'Block a hit with the shield, then reach {goal} m'},
+  {id:'humble',name:'Humble',goal:25,desc:'Get hit {goal} times in Bitch baby mode'}
+];
+function sealDefs(){
+  var o=[],ov=BCFG.seals||{};
+  SEAL_DEFS.forEach(function(d){
+    var c=ov[d.id]||{};if(c.enabled===false)return;
+    var m={id:d.id,name:c.name||d.name,goal:(typeof c.goal==='number')?c.goal:d.goal};
+    m.desc=(c.desc||d.desc).replace('{goal}',m.goal);o.push(m);
+  });
+  return o;
+}
+function sealCount(){var n=0;sealDefs().forEach(function(d){if(REC.seals[d.id])n++;});return n;}
+function cnt(k){if(DFC().keep)REC[k]=(REC[k]||0)+1;}
+function sealSvg(label,sub,god){
+  var c='#ff2a1f',fs=label.length>8?7:(label.length>5?9:13);
+  return '<svg viewBox="0 0 100 100"'+(god?' class="rgbsvg"':'')+' aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#140000" stroke="'+c+'" stroke-width="3"/><circle cx="50" cy="50" r="39" fill="none" stroke="#8d0b08" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M16 50 Q50 20 84 50 Q50 80 16 50Z" fill="none" stroke="'+c+'" stroke-width="3"/><circle cx="50" cy="50" r="11" fill="'+c+'"/><ellipse cx="50" cy="50" rx="3" ry="9" fill="#140000"/><text x="50" y="17" text-anchor="middle" font-size="'+fs+'" fill="'+c+'" font-family="monospace" letter-spacing="1">'+label.toUpperCase()+'</text><text x="50" y="92" text-anchor="middle" font-size="8" fill="'+c+'" font-family="monospace" letter-spacing="2">'+(sub||'SEAL')+'</text></svg>';
+}
+function sealPop(label,sub,god){
+  var sp=$('sealpop');sp.innerHTML=sealSvg(label,sub,god);sp.className='layer';void sp.offsetWidth;sp.className='layer go';
+}
+function sealOK(id){
+  var D=DFC();
+  if(id==='humble')return D.id==='baby';
+  if(D.id==='baby')return false;
+  if(id==='nightmare')return D.id==='nightmare';
+  if(id==='firstblood'||id==='deep'||id==='untouched')return D.id==='normal';
+  return true;
+}
+function sealMet(d){
+  var id=d.id,g=d.goal;
+  if(id==='humble')return REC.babyHits>=g;
+  if(!sealOK(id))return false;
+  switch(id){
+    case 'nightmare':return P.dist*DFC().mult>=g;
+    case 'firstblood':case 'deep':return P.dist>=g;
+    case 'untouched':return P.dist>=g&&P.hurt===0;
+    case 'marathon':return REC.total+(state==='play'?Math.floor(P.dist):0)>=g;
+    case 'deicide':return REC.bosses>=g;
+    case 'sharp':return P.hitStreak>=g;
+    case 'handcut':return REC.cuts>=g;
+    case 'glutton':return REC.ate>=g;
+    case 'steady':return P.skStreak>=g;
+    case 'bunny':return P.mom>=g;
+    case 'faith':return REC.falls>=g;
+    case 'closer':return P.closeT>=g;
+    case 'shieldb':return P.shBlock&&P.dist>=g;
+  }
+  return false;
+}
+function checkSeals(){
+  if(!P)return;
+  var defs=sealDefs(),got=null;
+  defs.forEach(function(d){if(!REC.seals[d.id]&&sealMet(d)){REC.seals[d.id]=true;got=d;
+    save('ymr-rec',REC);toast('Seal earned: '+d.name);sealPop(d.name,'SEAL');tone(220,880,.6,.4,'triangle');tone(330,1320,.6,.25,'triangle');}});
+  if(got&&!REC.god&&sealCount()>=defs.length){
+    REC.god=true;save('ymr-rec',REC);
+    setTimeout(function(){sealPop('GOD','UNLOCKED',true);toast('GOD seal. RGB UI and the RGB name are yours.');sRoar();syncSettings();},2600);
+  }
+}
+function renderSeals(){
+  var ol=$('sealList');ol.innerHTML='';
+  var defs=sealDefs(),n=0;
+  defs.forEach(function(d){
+    var on=!!REC.seals[d.id];if(on)n++;
+    var li=document.createElement('li');li.className=on?'got':'';
+    var a=document.createElement('b'),b=document.createElement('span'),c=document.createElement('em');
+    a.textContent=d.name;b.textContent=d.desc;c.textContent=on?'Earned':sealProg(d);
+    li.appendChild(a);li.appendChild(b);li.appendChild(c);ol.appendChild(li);
+  });
+  var g=document.createElement('li');g.className=REC.god?'got god':'';
+  var a2=document.createElement('b'),b2=document.createElement('span'),c2=document.createElement('em');
+  a2.textContent='GOD';b2.textContent='Earn every seal. Unlocks the RGB UI and an RGB name on the board.';c2.textContent=REC.god?'Earned':n+' / '+defs.length;
+  g.appendChild(a2);g.appendChild(b2);g.appendChild(c2);ol.appendChild(g);
+}
+function sealProg(d){
+  var m={marathon:REC.total,handcut:REC.cuts,glutton:REC.ate,faith:REC.falls,humble:REC.babyHits,deicide:REC.bosses}[d.id];
+  return m===undefined?'Locked':Math.min(m,d.goal)+' / '+d.goal;
+}
+function isGodName(n){
+  var l=BCFG.godNames||[];n=(n||'').toLowerCase();
+  for(var i=0;i<l.length;i++)if(String(l[i]).toLowerCase()===n)return true;
+  return false;
+}
+var rgbF=0,rgbOn=false;
+function rgbTick(){
+  if(CFG.rgb&&REC.god){
+    if((rgbF++%3)===0){var h=(T*70)%360;app.style.setProperty('--blood','hsl('+h.toFixed(0)+',100%,58%)');rgbOn=true;}
+  }else if(rgbOn){app.style.setProperty('--blood','');rgbOn=false;}
+}
 var screenTO=0;
 var MODENOTE={baby:'You cannot die. The gun never cools. Shields never run out. No score is kept.',normal:'The standard nightmare.',nightmare:'One life. Faster. The gun recharges slowly. Double score. Reach 3000 points for the seal.'};
 function syncMode(){
@@ -1948,7 +2088,8 @@ function showView(name){
   screenEl.classList.remove('out');
   screenEl.scrollTop=0;
   menuMusic(name!=='pause');
-  $('manic').hidden=name!=='main';$('seal').hidden=!(name==='main'&&REC.seal);
+  $('manic').hidden=name!=='main';$('seal').hidden=!(name==='main'&&REC.seals.nightmare);$('sealG').hidden=!(name==='main'&&REC.god);
+  if(name==='seals')renderSeals();
   if(name==='main'){manicStart();syncMode();$('dBestN').textContent=REC.bestN+' pts';
     $('dRuns').textContent=REC.runs;$('dBest').textContent=REC.best+' m';
     $('dLast').textContent=REC.last?REC.last.dist+' m':'never';
@@ -1964,7 +2105,7 @@ function showView(name){
 }
 function hideScreen(){screenEl.classList.add('out');clearTimeout(screenTO);screenTO=setTimeout(function(){screenEl.classList.remove('show','out');},380);if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();}
 function backTo(){showView(state==='paused'?'pause':state==='dead'?'dead':'main');}
-var BCFG={formUrl:'',fields:{name:'',score:'',seed:''},sheetCsv:'',cols:{time:0,name:1,score:2}};
+var BCFG={formUrl:'',fields:{name:'',score:'',seed:'',god:''},sheetCsv:'',cols:{time:0,name:1,score:2},godNames:[],seals:{}};
 try{fetch('config.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j){for(var k in j)BCFG[k]=j[k];}}).catch(function(){});}catch(e){}
 function parseCSV(t){
   var rows=[],row=[],cur='',q=false,i,c;
@@ -2000,7 +2141,7 @@ function loadBoard(){
     st.textContent=list.length?'Today, furthest first':'No runs submitted today yet.';
     list.forEach(function(e,i){
       var li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span'),c=document.createElement('span');
-      a.textContent=(i+1);b.textContent=e.n;c.textContent=e.s+' m';
+      a.textContent=(i+1);b.textContent=e.n;if(isGodName(e.n))b.className='rgbname';c.textContent=e.s+' m';
       li.appendChild(a);li.appendChild(b);li.appendChild(c);ol.appendChild(li);
     });
   }).catch(function(){st.textContent='Could not reach the board right now.';});
@@ -2011,11 +2152,12 @@ function submitScore(){
   if(!BCFG.formUrl||!P)return;
   var u=BCFG.formUrl+(BCFG.formUrl.indexOf('?')>=0?'&':'?')+'usp=pp_url';
   u+='&'+BCFG.fields.name+'='+encodeURIComponent(nm)+'&'+BCFG.fields.score+'='+Math.floor(P.dist*DFC().mult)+'&'+BCFG.fields.seed+'='+seed;
+  if(REC.god&&BCFG.fields.god)u+='&'+BCFG.fields.god+'=GOD';
   try{window.open(u,'_blank','noopener');}catch(e){}
   $('lbHint').textContent='Form opened. Send it there.';
 }
 function fillRecords(){
-  var rows=[['Best distance',REC.best+' m'],['Nightmare best',REC.bestN+' pts'],['Nightmare seal',REC.seal?'Earned':'Not yet'],['Runs',REC.runs],['Total distance',Math.floor(REC.total)+' m'],['Eaten',REC.caught],['Portal drops',REC.falls],['Flesh eaten',REC.flesh],['Bosses beaten',REC.bosses],['Shots fired',REC.shots],['Checks passed',REC.skillsOk],['Checks failed',REC.skillsBad]];
+  var rows=[['Best distance',REC.best+' m'],['Nightmare best',REC.bestN+' pts'],['Seals',sealCount()+' / '+sealDefs().length],['Runs',REC.runs],['Total distance',Math.floor(REC.total)+' m'],['Eaten',REC.caught],['Portal drops',REC.falls],['Flesh eaten',REC.flesh],['Bosses beaten',REC.bosses],['Shots fired',REC.shots],['Checks passed',REC.skillsOk],['Checks failed',REC.skillsBad]];
   $('recList').innerHTML=rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>';}).join('');
   $('recLast').textContent=REC.last?('Distance '+REC.last.dist+' m. '+'It caught you.'):'No runs on file.';
 }
@@ -2040,7 +2182,7 @@ function syncSettings(){
   $('sMaster').value=Math.round(CFG.master*100);$('oMaster').textContent=Math.round(CFG.master*100);
   $('sMusic').value=Math.round(CFG.music*100);$('oMusic').textContent=Math.round(CFG.music*100);
   $('sSfx').value=Math.round(CFG.sfx*100);$('oSfx').textContent=Math.round(CFG.sfx*100);
-  $('sReduce').checked=CFG.reduce;
+  $('sReduce').checked=CFG.reduce;$('sRgb').checked=!!CFG.rgb;$('sRgb').disabled=!REC.god;
   $('auStatus').textContent=AU.ctx?AU.ctx.state:(AU.err?'failed: '+AU.err:'not started');
   $('sRes').value=CFG.res;$('oRes').textContent=CFG.res+'%';
   $('sPart').checked=CFG.particles;$('sGrain').checked=CFG.grain;$('sAdapt').checked=CFG.adaptive;$('sFps').checked=CFG.fps;
@@ -2068,6 +2210,7 @@ function bindSlider(id,key,out){
 }
 bindSlider('sMaster','master','oMaster');bindSlider('sMusic','music','oMusic');bindSlider('sSfx','sfx','oSfx');
 $('sReduce').addEventListener('change',function(e){CFG.reduce=e.target.checked;save('ymr-cfg',CFG);});
+$('sRgb').addEventListener('change',function(e){CFG.rgb=e.target.checked&&REC.god;save('ymr-cfg',CFG);});
 
 function pauseGame(){
   if(state!=='play')return;
@@ -2095,7 +2238,7 @@ function toMenu(){
 function act(a,el){
   sTick();
   if(a==='run'||a==='again'){if(state==='dead'&&T-deadAt<.6)return;startRun();}
-  else if(a==='howto'||a==='settings'||a==='records'||a==='music'||a==='credits'||a==='board')showView(a);
+  else if(a==='howto'||a==='settings'||a==='records'||a==='music'||a==='credits'||a==='board'||a==='seals')showView(a);
   else if(a==='submit')submitScore();
   else if(a==='diff'){CFG.diff=el.getAttribute('data-d');save('ymr-cfg',CFG);syncMode();}
   else if(a==='atest'){audioInit();if(AU.ctx&&AU.ctx.resume)AU.ctx.resume();applyLevels();sRoar();setTimeout(syncSettings,400);}
@@ -2127,7 +2270,7 @@ function menuKey(e){
   }
   if(k==='ArrowDown'||k==='ArrowUp'){
     var v=views[curView];
-    var f=Array.prototype.slice.call(v.querySelectorAll('button:not([disabled]),input'));
+    var f=Array.prototype.slice.call(v.querySelectorAll('button:not([disabled]),input:not([disabled])'));
     if(!f.length)return;
     var i=f.indexOf(document.activeElement);
     i=k==='ArrowDown'?(i+1)%f.length:(i<=0?f.length-1:i-1);
@@ -2201,13 +2344,13 @@ function die(kind){
   var D=DFC(),sc=Math.floor(P.dist*D.mult);
   P.score=sc;P.isBest=false;
   if(D.keep){
-    if(D.id==='nightmare'&&sc>=3000)REC.seal=true;
     var isBest=sc>(D.id==='nightmare'?REC.bestN:REC.best);
     P.isBest=isBest;
     REC.runs++;REC.total+=Math.floor(P.dist);REC.shots+=P.shots;REC.skillsOk+=P.skillsOk;REC.skillsBad+=P.skillsBad;
     if(kind==='fall')REC.falls++;else REC.caught++;
     if(isBest){if(D.id==='nightmare')REC.bestN=sc;else REC.best=sc;}
     REC.last={dist:sc,cause:kind,diff:D.id};save('ymr-rec',REC);
+    checkSeals();
   }
   if(kind==='fall'){burst(1200,100,1,1.2,.35,'bandpass');tone(320,40,1.2,.25,'sine');}
   try{if(navigator.vibrate)navigator.vibrate(kind==='caught'?[80,40,200]:60);}catch(e){}
@@ -2233,27 +2376,23 @@ function doDash(d){
   else if(d==='U'){if(P.grounded){P.vy=18.5;P.grounded=false;P.coyote=0;P.dashCD=.7;tone(300,900,.2,.3,'triangle');}}
   else{P.slideT=.9;P.dashCD=.5;if(!P.grounded)P.dive=true;burst(900,200,1,.3,.3,'bandpass');}
 }
-function earnSeal(){
-  REC.seal=true;save('ymr-rec',REC);toast('Nightmare seal earned');sRoar();P.shake=1.4;P.flash=1;
-  var sp=$('sealpop');sp.innerHTML=$('seal').innerHTML;sp.className='layer';void sp.offsetWidth;sp.className='layer go';
-}
 function raiseShield(){
   if(state!=='play'||P.shieldState!=='ready')return;
   P.shieldState='active';P.shieldT=8;sShield();toast(DFC().inf?'Shield up. Infinite charges.':'Shield up. 8 seconds. One hit.');updateChips();
 }
 function injure(){
   if(P.shieldState==='active'){
-    P.shieldState=DFC().inf?'ready':'spent';P.inv=Math.max(P.inv,.9);P.shake=.6;
+    P.shieldState=DFC().inf?'ready':'spent';P.inv=Math.max(P.inv,.9);P.shake=.6;P.shBlock=true;
     sShield();taunt('shield');toast(DFC().inf?'The shield broke. You have more.':'The shield broke. It will not come back.');updateChips();
     return;
   }
-  var D=DFC();P.dread++;if(D.never&&P.dread>2)P.dread=2;P.stumble=1;P.inv=Math.max(P.inv,1.2);P.shake=1.7;P.flash=1;P.clean=0;
+  var D=DFC();P.hurt++;if(D.never)REC.babyHits++;P.dread++;if(D.never&&P.dread>2)P.dread=2;P.stumble=1;P.inv=Math.max(P.inv,1.2);P.shake=1.7;P.flash=1;P.clean=0;
   P.camT=6;P.laughT=1.4;
   burst(500,60,1,.5,.9,'lowpass');tone(70,30,.4,.7,'square');crunch(1);squelch(.8);scream(.45,.45,380);
   try{if(navigator.vibrate)navigator.vibrate(50);}catch(e){}
   if(P.dread>=D.hp){
     if(P.flesh>0){
-      P.flesh--;P.dread=D.hp>=3?1:0;P.inv=3;P.stumble=.6;P.gapCur=Math.max(P.gapCur,38);P.flash=1;REC.flesh++;
+      P.flesh--;P.dread=D.hp>=3?1:0;P.inv=3;P.stumble=.6;P.gapCur=Math.max(P.gapCur,38);P.flash=1;cnt('flesh');
       sGulp();toast('You ate the flesh. It lets you go. For now.');updatePips();updateChips();
     }else{updatePips();die('caught');}
     return;
@@ -2278,7 +2417,7 @@ function runOut(x,z){
   return true;
 }
 function portalFall(){
-  REC.falls++;
+  cnt('falls');
   if(P.portalCD>0){P.shake=.6;laugh();}else injure();
   P.portalCD=4.5;
   if(state!=='play')return;
@@ -2397,7 +2536,7 @@ function simulate(dt){
   }
   if(state==='play'&&!P.grounded&&P.y<-3)portalFall();
   P.dist=Math.max(0,-P.z-P.off);
-  if(state==='play'&&P.diff==='nightmare'&&!REC.seal&&P.dist*DIFFS.nightmare.mult>=3000)earnSeal();
+  if(state==='play'){P.sealT-=dt;if(P.sealT<=0){P.sealT=.5;checkSeals();}if(P.dread>=2)P.closeT+=dt;}
   if(state==='play'&&P.boss===0&&P.dist>=2000)startBoss();
   var tc=chunkAt(P.z),tn=!!(tc&&tc.tun);
   if(tn!==!!P.tun){P.tun=tn;if(state==='play'){if(tn){toast('The walls close in.');taunt('boss');sRoar();P.shake=.8;}else{toast('It lets you go. For now.');portalFx();tone(220,40,.8,.45,'sawtooth',true);squelch(.5);}}}
@@ -2497,11 +2636,11 @@ function endSkill(ok){
   SK.hideAt=T+.55;
   SK.next=P.runT+Math.max(8,22-P.runT*.04)+Math.random()*7;
   if(ok){
-    P.skillsOk++;
+    P.skillsOk++;P.skStreak++;
     if(P.dread>0){P.dread--;updatePips();}else P.inv=Math.max(P.inv,1.6);
     tone(170,340,.45,.35,'triangle',true);burst(500,120,2,.35,.3,'lowpass');
   }else{
-    P.skillsBad++;
+    P.skillsBad++;P.skStreak=0;
     U.uJudge.value=1;
     injure();taunt('skill');
   }
@@ -2768,7 +2907,7 @@ var PERF={t:0,n:0};
 function frame(now){
   requestAnimationFrame(frame);
   var raw=(now-last)/1000||.016,dt=Math.min(.05,raw);last=now;
-  menuRamp(dt);manicTick(dt);
+  menuRamp(dt);manicTick(dt);rgbTick();
   if(state==='play'||state==='title'){
     PERF.t+=raw;PERF.n++;
     if(PERF.t>=1.5){
@@ -2807,6 +2946,8 @@ function frame(now){
   render(dt);
 }
 
+if(REC.seal)REC.seals.nightmare=true;
+$('sealG').innerHTML=sealSvg('GOD','',true);
 applyOpts();
 loadTrackList();
 resetTo('title');
@@ -2817,4 +2958,5 @@ requestAnimationFrame(function(t){last=t;requestAnimationFrame(frame);});
 })();
 </script>
 
-</body></html>
+</body>
+</html>

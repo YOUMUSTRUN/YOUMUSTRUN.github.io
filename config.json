@@ -1,0 +1,100 @@
+{
+  "_help": "Edit this file to set up the daily board and the seals. Keys starting with _ are ignored. See LEADERBOARD.md.",
+  "formUrl": "",
+  "_formUrl": "Your Google Form's 'formResponse' address with /viewform changed to /formResponse. Leave empty to turn submitting off.",
+  "fields": {
+    "name": "entry.XXXXXXX",
+    "score": "entry.XXXXXXX",
+    "seed": "entry.XXXXXXX",
+    "god": ""
+  },
+  "_fields": "The entry.NNNN ids of your form questions (use the pre-filled link trick in LEADERBOARD.md). 'god' is optional: a short-answer question that receives the word GOD from players with the GOD seal.",
+  "sheetCsv": "",
+  "_sheetCsv": "The responses sheet published to the web as CSV (File > Share > Publish to web > CSV).",
+  "cols": {
+    "time": 0,
+    "name": 1,
+    "score": 2
+  },
+  "_cols": "Zero-based column positions in that sheet: timestamp, name, score.",
+  "godNames": [],
+  "_godNames": "Names that show in rainbow on the board, for example [\"Manic\",\"Someone\"]. Not case sensitive. Add a name here after you check they hold the GOD seal.",
+  "seals": {
+    "nightmare": {
+      "name": "Nightmare",
+      "goal": 3000,
+      "enabled": true
+    },
+    "firstblood": {
+      "name": "First Blood",
+      "goal": 500,
+      "enabled": true
+    },
+    "deep": {
+      "name": "Deep",
+      "goal": 2000,
+      "enabled": true
+    },
+    "marathon": {
+      "name": "Marathon",
+      "goal": 25000,
+      "enabled": true
+    },
+    "untouched": {
+      "name": "Untouched",
+      "goal": 1000,
+      "enabled": true
+    },
+    "deicide": {
+      "name": "Deicide",
+      "goal": 1,
+      "enabled": true
+    },
+    "sharp": {
+      "name": "Sharpshooter",
+      "goal": 10,
+      "enabled": true
+    },
+    "handcut": {
+      "name": "Handcutter",
+      "goal": 25,
+      "enabled": true
+    },
+    "glutton": {
+      "name": "Gluttony",
+      "goal": 5,
+      "enabled": true
+    },
+    "steady": {
+      "name": "Steady Hands",
+      "goal": 10,
+      "enabled": true
+    },
+    "bunny": {
+      "name": "Bunny",
+      "goal": 12,
+      "enabled": true
+    },
+    "faith": {
+      "name": "Faith",
+      "goal": 20,
+      "enabled": true
+    },
+    "closer": {
+      "name": "Closer",
+      "goal": 60,
+      "enabled": true
+    },
+    "shieldb": {
+      "name": "Shield Bearer",
+      "goal": 1000,
+      "enabled": true
+    },
+    "humble": {
+      "name": "Humble",
+      "goal": 25,
+      "enabled": true
+    }
+  },
+  "_seals": "Per seal: name, goal (the number to reach), enabled (false hides it and removes it from the GOD requirement). Optional: desc, with {goal} where the number goes."
+}
